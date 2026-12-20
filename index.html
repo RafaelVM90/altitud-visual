@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitud Visual · Videos para inmobiliarias en Tijuana</title>
+<meta name="description" content="Convierte las fotos de tu casa, depa o nave industrial en un video corto con amueblado virtual (virtual staging), ficha técnica y voz en español o inglés. Tijuana, B.C.">
+<link rel="canonical" href="https://rafaelvm90.github.io/altitud-visual/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Altitud Visual · Videos para inmobiliarias">
+<meta property="og:description" content="Tus fotos de espacios vacíos, convertidas en video listo para publicar. Virtual staging, ficha técnica y voz en español o inglés.">
+<meta property="og:url" content="https://rafaelvm90.github.io/altitud-visual/">
+<meta property="og:image" content="https://rafaelvm90.github.io/altitud-visual/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1522">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/sala_antes.webp">
+<link rel="preload" as="image" href="assets/sala_despues.webp">
+<style>
+@font-face{
+  font-family:"Archivo";
+  font-style:normal;
+  font-weight:300 800;
+  font-stretch:62.5% 125%;
+  font-display:swap;
+  src:url("assets/archivo-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:"Archivo";
+  font-style:normal;
+  font-weight:300 800;
+  font-stretch:62.5% 125%;
+  font-display:swap;
+  src:url("assets/archivo-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{
+  --ink:#0d1522;
+  --ink-2:#16213a;
+  --brass:#9a773c;
+  --brass-lt:#c5a267;
+  --fog:#eceef1;
+  --paper:#ffffff;
+  --slate:#4a5566;
+  --line:#d6dae1;
+  --radius-lg:18px;
+  --radius-sm:8px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Archivo",system-ui,"Segoe UI",sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass-lt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+
+/* type */
+h1,h2,h3{font-variation-settings:"wdth" 118;letter-spacing:-.02em;line-height:1.06;margin:0}
+h1{font-size:clamp(2.2rem,4.3vw,3.55rem);font-weight:760}
+h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:720}
+h3{font-size:1.2rem;font-weight:680;font-variation-settings:"wdth" 108;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:1.15rem;max-width:34em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:650;font-size:1rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-wa{background:var(--brass-lt);color:var(--ink)}
+.btn-wa:hover{background:#d6b67d}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:700;font-variation-settings:"wdth" 120;font-size:1.1rem;letter-spacing:.01em}
+.brand img{width:44px;height:44px;border-radius:10px}
+.top .btn{min-height:44px;padding:0 18px;font-size:.95rem}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:128px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(197,162,103,.14),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;position:relative}
+.hero .lead{color:#c9d0db;margin-top:22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:18px;font-size:.92rem;color:#97a1b2}
+
+/* before/after slider */
+.ba{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;background:var(--ink-2);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:var(--brass-lt);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--ink);border:2px solid var(--brass-lt);display:grid;place-items:center}
+.ba .knob svg{width:22px;height:22px;stroke:var(--brass-lt)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;touch-action:pan-y}
+.ba input[type=range]:focus-visible + .handle .knob{outline:3px solid #fff;outline-offset:3px}
+.ba .tag{position:absolute;bottom:14px;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(13,21,34,.72);color:#fff;backdrop-filter:blur(4px);pointer-events:none;transition:opacity .15s}
+.ba .tag.l{left:14px}
+.ba .tag.r{right:14px;background:rgba(197,162,103,.92);color:var(--ink)}
+.ba .tag.hide{opacity:0}
+.ba-caption{margin-top:12px;font-size:.85rem;color:#97a1b2}
+.ba.light{box-shadow:none}
+.ba-caption.dark{color:var(--slate)}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:40em;margin-bottom:44px}
+.sec-head p{margin-top:14px;color:var(--slate);font-size:1.08rem}
+
+/* demos */
+.demos{display:grid;grid-template-columns:268px minmax(0,1fr);gap:32px;align-items:start}
+.demo figure{margin:0}
+.yt{position:relative;width:100%;border-radius:var(--radius-lg);overflow:hidden;background:var(--ink);border:0;padding:0;cursor:pointer;display:block;color:#fff;text-decoration:none}
+.yt.v{aspect-ratio:9/16}
+.yt.h{aspect-ratio:16/9}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .25s}
+.yt:hover img{opacity:1}
+.yt .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--brass-lt);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.yt .play svg{width:28px;height:28px;fill:var(--ink);margin-left:4px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo figcaption{margin-top:14px}
+.demo figcaption strong{display:block;font-size:1.08rem;font-variation-settings:"wdth" 108}
+.demo figcaption span{color:var(--slate);font-size:.95rem}
+
+/* industrial */
+.ind{background:var(--fog)}
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ind-grid h3{margin:16px 0 4px}
+.ind-grid p{color:var(--slate);font-size:.95rem}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.steps li{padding:28px 28px 8px 0;position:relative}
+.steps li + li{padding-left:28px;border-left:1px solid var(--line)}
+.steps .n{font-variation-settings:"wdth" 125;font-weight:780;font-size:3rem;line-height:1;color:var(--brass);display:block;margin-bottom:18px}
+.steps p{color:var(--slate);margin-top:10px}
+.inc-note{margin:48px 0 14px;color:var(--slate);font-size:.95rem;font-weight:600}
+.includes{margin-top:0;display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.includes li{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.95rem;font-weight:560}
+
+/* offer */
+.offer{background:var(--ink);color:#fff}
+.offer-box{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.offer p{color:#c9d0db;margin-top:18px;font-size:1.1rem;max-width:34em}
+.offer .actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.offer .alt{color:#c9d0db;font-size:.95rem}
+.offer .alt a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:640;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{padding:0 0 22px;color:var(--slate);max-width:44em}
+
+/* footer */
+footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.08)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+.foot h3{color:#fff;font-size:1rem;margin-bottom:12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{color:#fff;text-decoration:none}
+.foot ul a{display:inline-flex;align-items:center;min-height:44px}
+.foot a:hover{text-decoration:underline}
+.legal{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#8994a6;display:grid;gap:8px;max-width:68em}
+.legal a{color:#c9d0db;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+
+/* floating wa on mobile */
+.fab{display:none}
+
+@media (max-width:960px){
+  .hero{padding:112px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .demos{grid-template-columns:1fr}
+  .demo.v{max-width:360px}
+  .offer-box{grid-template-columns:1fr;gap:28px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  .top .btn{display:none}
+  .ind-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;border-top:0}
+  .steps li,.steps li + li{padding:24px 0;border-left:0;border-top:1px solid var(--line)}
+  .steps li:first-child{border-top:2px solid var(--ink)}
+  .steps .n{font-size:2.4rem;margin-bottom:10px}
+  .foot{grid-template-columns:1fr}
+  footer{padding-bottom:104px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--brass-lt);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:20;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
+  .fab.show{opacity:1;pointer-events:auto;transform:none}
+  .fab svg{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Altitud Visual, inicio">
+      <img src="assets/logo-av.webp" alt="" width="44" height="44">
+      Altitud Visual
+    </a>
+    <a class="btn btn-wa js-wa" href="https://wa.me/525654343836?text=Hola%20Rafael%2C%20vi%20la%20p%C3%A1gina%20de%20Altitud%20Visual%20y%20me%20interesa%20un%20video%20de%20prueba%20para%20una%20propiedad." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="h1">Tus fotos de espacios vacíos, convertidas en video listo para publicar.</h1>
+        <p class="lead">Convierto las fotos que ya tienes de tu casa, depa o nave industrial en un video corto con amueblado virtual (virtual staging), ficha técnica y voz en español o inglés. Sin visitar la propiedad.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa js-wa" href="https://wa.me/525654343836?text=Hola%20Rafael%2C%20vi%20la%20p%C3%A1gina%20de%20Altitud%20Visual%20y%20me%20interesa%20un%20video%20de%20prueba%20para%20una%20propiedad." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Pedir un video de prueba
+          </a>
+          <a class="btn btn-ghost" href="#demos">Ver los demos</a>
+        </div>
+        <p class="hero-note">Desde Tijuana, B.C., en remoto para cualquier parte de México.</p>
+      </div>
+      <div>
+        <div class="ba" style="--pos:50%">
+          <img src="assets/sala_antes.webp" alt="Sala y comedor de un departamento, vacíos" width="1344" height="756">
+          <img class="after" src="assets/sala_despues.webp" alt="La misma sala y comedor con muebles agregados de forma virtual" width="1344" height="756">
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después del amueblado virtual">
+          <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+          <span class="tag l">Antes</span>
+          <span class="tag r">Después</span>
+        </div>
+        <p class="ba-caption">Arrastra la línea. Amueblado virtual: propuesta ilustrativa, los muebles no se incluyen. Imágenes de ejemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" aria-labelledby="h-demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-demos">Mira dos demos completos</h2>
+        <p>Demos de muestra del estilo de edición (uno vertical 9:16 y uno horizontal 16:9). Los videos comerciales para clientes se arman con las fotos de la propiedad, amueblado virtual, ficha técnica y voz, sin tomas aéreas ni mapas de terceros.</p>
+      </div>
+      <div class="demos">
+        <div class="demo v">
+          <figure>
+            <a class="yt v" href="https://youtube.com/shorts/8fYmlsH4BnA" target="_blank" rel="noopener" data-id="8fYmlsH4BnA" aria-label="Reproducir demo residencial">
+              <img src="assets/poster_residencial.webp" alt="" width="540" height="960" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+            </a>
+            <figcaption><strong>Residencial, departamento en Zona Río</strong><span>Vertical 9:16, en español. Seis espacios amueblados.</span></figcaption>
+          </figure>
+        </div>
+        <div class="demo h">
+          <figure>
+            <a class="yt h" href="https://youtu.be/7IB1V4Nro4M" target="_blank" rel="noopener" data-id="7IB1V4Nro4M" aria-label="Reproducir demo industrial">
+              <img src="assets/poster_industrial.webp" alt="" width="1280" height="720" loading="lazy">
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+            </a>
+            <figcaption><strong>Nave industrial, corredor Otay</strong><span>Horizontal 16:9, en español. Ficha técnica, andenes y nave en operación.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ind" aria-labelledby="h-ind">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-ind">Naves industriales que se ven operando</h2>
+        <p>Una nave vacía cuesta imaginarla trabajando. El video le enseña al cliente cómo quedaría con racks, montacargas y flota en los andenes.</p>
+      </div>
+      <div class="ind-grid">
+        <div>
+          <div class="ba light" style="--pos:50%">
+            <img src="assets/nave_antes.webp" alt="Interior de nave industrial vacía" width="1600" height="900" loading="lazy">
+            <img class="after" src="assets/nave_despues.webp" alt="La misma nave con racks y montacargas agregados de forma virtual" width="1600" height="900" loading="lazy">
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar nave vacía y nave con racks">
+            <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            <span class="tag l">Antes</span><span class="tag r">Después</span>
+          </div>
+          <h3>Área de almacén</h3>
+          <p>Racks, pasillos marcados y montacargas.</p>
+        </div>
+        <div>
+          <div class="ba light" style="--pos:50%">
+            <img src="assets/andenes_antes.webp" alt="Andenes de carga vacíos" width="1600" height="900" loading="lazy">
+            <img class="after" src="assets/andenes_despues.webp" alt="Los mismos andenes con tráileres agregados de forma virtual" width="1600" height="900" loading="lazy">
+            <input type="range" min="0" max="100" value="50" aria-label="Comparar andenes vacíos y andenes con flota">
+            <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            <span class="tag l">Antes</span><span class="tag r">Después</span>
+          </div>
+          <h3>Andenes de carga</h3>
+          <p>Flota en posición para dimensionar la operación.</p>
+        </div>
+      </div>
+      <p class="ba-caption dark">Imágenes ilustrativas generadas para el demo; equipamiento y flota no incluidos. En un proyecto real parto de las fotos de tu nave.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-steps">Cómo funciona</h2>
+        <p>Se hace por WhatsApp o correo. No tienes que instalar ni aprender ningún programa.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">1</span><h3>Me mandas fotos y datos</h3><p>Las mismas fotos del anuncio sirven. Agrega metros, recámaras o especificaciones técnicas que quieras destacar.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Armo el video</h3><p>Amueblo virtualmente los espacios vacíos, armo la ficha en pantalla y agrego voz en español o inglés.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Lo revisas y lo publicas</h3><p>Pides ajustes si hace falta y recibes el video final listo para redes, más una copia ligera para mandar por WhatsApp.</p></li>
+      </ol>
+      <p class="inc-note">Opciones disponibles en proyectos completos:</p>
+      <ul class="includes" aria-label="Opciones disponibles">
+        <li>Vertical 9:16</li>
+        <li>Horizontal 16:9</li>
+        <li>Español o inglés</li>
+        <li>Amueblado virtual</li>
+        <li>Copia ligera para WhatsApp</li>
+        <li>Tu nombre y contacto al cierre</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="offer" aria-labelledby="h-offer">
+    <div class="wrap offer-box">
+      <div>
+        <h2 id="h-offer">Prueba con una propiedad vacía que traigas ahorita</h2>
+        <p>Soy Rafael Vázquez, desde Tijuana, B.C. Tengo cupo limitado para hacer 1 video de prueba gratis y sin compromiso (1 formato y 1 idioma, para una propiedad vacía). Tú lo puedes publicar y, si me autorizas, a mí me sirve para seguir afinando el formato y armar portafolio (sin datos personales del propietario).</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-wa js-wa" href="https://wa.me/525654343836?text=Hola%20Rafael%2C%20vi%20la%20p%C3%A1gina%20de%20Altitud%20Visual%20y%20me%20interesa%20un%20video%20de%20prueba%20para%20una%20propiedad." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Pedir mi video de prueba
+        </a>
+        <p class="alt">¿Prefieres correo? <a href="mailto:altitudvisual.mx@gmail.com?subject=Video%20de%20prueba%20para%20una%20propiedad">altitudvisual.mx@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-faq">Preguntas frecuentes</h2></div>
+      <div class="faq">
+        <details><summary>¿Tienes que ir a la propiedad?</summary><p>No. Trabajo con las fotos que ya tienes publicadas o las que me mandes por WhatsApp. Por eso puedo atender propiedades en cualquier parte de México.</p></details>
+        <details><summary>¿Los muebles del video son reales?</summary><p>No, son una propuesta ilustrativa para que el cliente imagine el espacio. El video lleva una leyenda que lo aclara, para que tu publicidad sea transparente sobre lo que incluye la propiedad.</p></details>
+        <details><summary>¿Qué fotos necesito?</summary><p>De preferencia horizontales (o las que ya tengas publicadas), bien iluminadas y de cada espacio que quieras mostrar. Entre más espacios vacíos, más se luce el amueblado virtual. Si tienes dudas, mándamelas y te digo cuáles funcionan.</p></details>
+        <details><summary>¿Incluye dron o tomas aéreas?</summary><p>No en el servicio estándar. Los videos para clientes se producen a partir de tus fotos (amueblado virtual, ficha técnica y voz), sin vuelo de dron ni mapas de terceros. Si ya cuentas con tomas aéreas propias con licencia, las puedo integrar.</p></details>
+        <details><summary>¿Lo puedes hacer en inglés?</summary><p>Sí. El video puede ir en español, en inglés o en las dos versiones, útil para clientes de Estados Unidos que compran o rentan en Tijuana y la costa.</p></details>
+        <details><summary>¿Haces naves y bodegas industriales?</summary><p>Sí. Además del amueblado de oficinas y áreas de almacén, puedo destacar ficha técnica como metros, altura libre, andenes y carga eléctrica.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>La primera prueba (1 propiedad vacía, 1 formato y 1 idioma) es gratis mientras armo portafolio. Para videos adicionales o paquetes, te paso la cotización por WhatsApp según el número de espacios y versiones.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./" aria-label="Altitud Visual, inicio"><img src="assets/logo-av.webp" alt="" width="44" height="44" loading="lazy">Altitud Visual</a>
+        <p style="margin-top:14px;max-width:26em">Rafael Vázquez · Altitud Visual. Videos para inmobiliarias y agentes: amueblado virtual (virtual staging), ficha técnica y voz en español o inglés.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a class="js-wa" href="https://wa.me/525654343836?text=Hola%20Rafael%2C%20vi%20la%20p%C3%A1gina%20de%20Altitud%20Visual%20y%20me%20interesa%20un%20video%20de%20prueba%20para%20una%20propiedad." target="_blank" rel="noopener">WhatsApp Business +52 56 5434 3836</a></li>
+          <li><a href="mailto:altitudvisual.mx@gmail.com?subject=Video%20de%20prueba%20para%20una%20propiedad">altitudvisual.mx@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/@Altitud_Visual" target="_blank" rel="noopener">YouTube @Altitud_Visual</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul>
+          <li>Lunes a domingo, 8:00 a 22:00 (hora del Pacífico / Tijuana)</li>
+          <li>Tijuana, Baja California</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Aviso de privacidad: Rafael Vázquez Martínez (Altitud Visual), con domicilio en Tijuana, B.C., es responsable del tratamiento de los datos que compartas por WhatsApp o correo, usados únicamente para atender tu consulta, cotizar y producir los videos solicitados. Para ejercer derechos ARCO o solicitar el aviso integral escribe a:<br><a href="mailto:altitudvisual.mx@gmail.com?subject=Aviso%20de%20privacidad%20Altitud%20Visual">altitudvisual.mx@gmail.com</a></p>
+      <p>Este sitio no instala cookies de analítica ni publicidad propias; al reproducir un video se carga contenido desde YouTube y los mensajes se atienden mediante WhatsApp y correo electrónico.</p>
+      <p>Las imágenes de amueblado virtual (virtual staging) son propuestas ilustrativas; no incluyen mobiliario, equipamiento ni flota.</p>
+      <p>&copy; <span id="y">2026</span> Rafael Vázquez &middot; Altitud Visual</p>
+    </div>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="https://wa.me/525654343836?text=Hola%20Rafael%2C%20vi%20la%20p%C3%A1gina%20de%20Altitud%20Visual%20y%20me%20interesa%20un%20video%20de%20prueba%20para%20una%20propiedad." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA = "525654343836";
+  var MSG = "Hola Rafael, vi la página de Altitud Visual y me interesa un video de prueba para una propiedad.";
+  var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(MSG);
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+  });
+
+  document.querySelectorAll(".ba").forEach(function(ba){
+    var r = ba.querySelector("input[type=range]");
+    var tl = ba.querySelector(".tag.l");
+    var tr = ba.querySelector(".tag.r");
+    var dragging = false;
+    var touchPending = false;
+    var startX = 0;
+    var startY = 0;
+    var set = function(v){
+      var pct = Math.max(0, Math.min(100, Number(v)));
+      ba.style.setProperty("--pos", pct + "%");
+      r.value = Math.round(pct);
+      if (tl) tl.classList.toggle("hide", pct < 18);
+      if (tr) tr.classList.toggle("hide", pct > 82);
+    };
+    var pctFrom = function(e){
+      var rect = ba.getBoundingClientRect();
+      return ((e.clientX - rect.left) / rect.width) * 100;
+    };
+    ba.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType === "touch") {
+        touchPending = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        return;
+      }
+      dragging = true;
+      try { ba.setPointerCapture(e.pointerId); } catch (_) {}
+      set(pctFrom(e));
+    });
+    ba.addEventListener("pointermove", function(e){
+      if (touchPending) {
+        var dx = Math.abs(e.clientX - startX);
+        var dy = Math.abs(e.clientY - startY);
+        if (dx < 6 && dy < 6) return;
+        touchPending = false;
+        if (dy > dx) return;
+        dragging = true;
+        try { ba.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (!dragging) return;
+      set(pctFrom(e));
+    });
+    var end = function(){ dragging = false; touchPending = false; };
+    ba.addEventListener("pointerup", end);
+    ba.addEventListener("pointercancel", end);
+    r.addEventListener("input", function(){ set(r.value); });
+    set(r.value);
+  });
+
+  document.querySelectorAll(".yt").forEach(function(b){
+    b.addEventListener("click", function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0&playsinline=1";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.title = b.getAttribute("aria-label").replace("Reproducir ", "");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+      f.allowFullscreen = true;
+      var box = document.createElement("div");
+      box.className = b.className;
+      box.appendChild(f);
+      b.replaceWith(box);
+      f.focus();
+    }, {once:true});
+  });
+
+  var fab = document.querySelector(".fab");
+  var hero = document.querySelector(".hero");
+  if (fab) {
+    if ("IntersectionObserver" in window && hero) {
+      var io = new IntersectionObserver(function(entries){
+        fab.classList.toggle("show", !entries[0].isIntersecting);
+      }, {threshold: 0.1});
+      io.observe(hero);
+    } else {
+      fab.classList.add("show");
+    }
+  }
+
+  document.getElementById("y").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
