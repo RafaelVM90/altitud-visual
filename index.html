@@ -131,6 +131,18 @@ section{padding:96px 0}
 .demo figcaption strong{display:block;font-size:1.08rem;font-variation-settings:"wdth" 108}
 .demo figcaption span{color:var(--slate);font-size:.95rem}
 
+/* cliente */
+.client{background:var(--fog)}
+.client .demos{gap:56px;align-items:center}
+.client blockquote{margin:0;font-size:clamp(1.45rem,2.6vw,2.1rem);font-weight:640;line-height:1.25;letter-spacing:-.01em;max-width:22em}
+.client .who{margin-top:20px}
+.client .who strong{display:block}
+.client .who span,.client .note{color:var(--slate);font-size:.95rem}
+.client .note{margin-top:28px;max-width:38em}
+.client .more{margin-top:10px}
+.client .more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (max-width:960px){.client .demos{gap:32px}}
+
 /* industrial */
 .ind{background:var(--fog)}
 .ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -233,7 +245,7 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
             Pedir un video de prueba
           </a>
-          <a class="btn btn-ghost" href="#demos">Ver los demos</a>
+          <a class="btn btn-ghost" href="#cliente">Ver videos</a>
         </div>
         <p class="hero-note">Desde Tijuana, B.C., en remoto para cualquier parte de México.</p>
       </div>
@@ -247,6 +259,29 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
           <span class="tag r">Después</span>
         </div>
         <p class="ba-caption">Arrastra la línea. Amueblado virtual: propuesta ilustrativa, los muebles no se incluyen. Imágenes de ejemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="client" id="cliente" aria-labelledby="h-cliente">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-cliente">Un video hecho para INMEX Realty</h2>
+        <p>Trabajo real, armado con las fotos que ya tenían de un departamento en Tijuana.</p>
+      </div>
+      <div class="demos">
+        <div class="demo v">
+          <a class="yt v" href="https://youtube.com/shorts/ENDQkit_kvc" target="_blank" rel="noopener" data-id="ENDQkit_kvc" aria-label="Reproducir video hecho para INMEX Realty">
+            <img src="assets/poster_coto.webp" alt="" width="540" height="960" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+          </a>
+        </div>
+        <div>
+          <blockquote>“La verdad quedó muy bien elaborado y se ve profesional.”</blockquote>
+          <p class="who"><strong>Jaime Alcaraz</strong><span>INMEX Realty, Tijuana</span></p>
+          <p class="note">Muestra vertical 9:16 en español. Fue un proyecto piloto sin costo, entregado también en inglés y en horizontal; la prueba gratis actual es de 1 formato y 1 idioma. Los muebles son virtuales y no se incluyen. Informes de la propiedad con INMEX Realty, contacto al final del video.</p>
+          <p class="more"><a href="https://youtu.be/dXSrCyhlYPo" target="_blank" rel="noopener">Ver la versión horizontal en YouTube</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -363,7 +398,7 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
         <details><summary>¿Incluye dron o tomas aéreas?</summary><p>No en el servicio estándar. Los videos se producen a partir de tus fotos (amueblado virtual, ficha técnica y voz), sin vuelo de dron. Si quieres mostrar la ubicación o la zona, la armo en un mapa 3D ilustrado con datos abiertos de OpenStreetMap, según la cobertura del lugar. No son tomas aéreas reales. Si ya cuentas con tomas aéreas propias con licencia, las puedo integrar.</p></details>
         <details><summary>¿Lo puedes hacer en inglés?</summary><p>Sí. El video puede ir en español, en inglés o en las dos versiones, útil para clientes de Estados Unidos que compran o rentan en Tijuana y la costa.</p></details>
         <details><summary>¿Haces naves y bodegas industriales?</summary><p>Sí. Además del amueblado de oficinas y áreas de almacén, puedo destacar ficha técnica como metros, altura libre, andenes y carga eléctrica.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>La primera prueba (1 propiedad vacía, 1 formato y 1 idioma) es gratis mientras armo portafolio. Para videos adicionales o paquetes, te paso la cotización por WhatsApp según el número de espacios y versiones.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>La primera prueba (1 propiedad vacía, 1 formato y 1 idioma) es gratis mientras amplío mi portafolio. Para videos adicionales o paquetes, te paso la cotización por WhatsApp según el número de espacios y versiones.</p></details>
       </div>
     </div>
   </section>
