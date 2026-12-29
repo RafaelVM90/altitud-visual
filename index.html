@@ -143,6 +143,33 @@ section{padding:96px 0}
 .client .more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media (max-width:960px){.client .demos{gap:32px}}
 
+/* recorrido La Rioja */
+.tour{background:var(--ink);color:#fff}
+.tour .sec-head p{color:#c9d0db}
+.tour-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:stretch}
+.tour .ba{aspect-ratio:4/3}
+.rooms{display:grid;grid-template-rows:repeat(6,1fr);gap:10px}
+.room{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;text-align:left;padding:7px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:transparent;color:#c9d0db;font:inherit;font-weight:620;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.room img{width:88px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-sm);opacity:.75;transition:opacity .2s}
+.room:hover{border-color:rgba(255,255,255,.45);color:#fff}
+.room:hover img,.room[aria-pressed=true] img{opacity:1}
+.room[aria-pressed=true]{background:var(--ink-2);border-color:var(--brass-lt);color:#fff}
+.room-txt{margin-top:16px;color:#c9d0db;min-height:1.55em}
+.room-txt strong{color:#fff}
+.film{display:grid;grid-template-columns:4fr 7fr;gap:48px;align-items:center;margin-top:72px;padding-top:64px;border-top:1px solid rgba(255,255,255,.12)}
+.film h3{font-size:clamp(1.4rem,2.3vw,1.9rem)}
+.film p{margin-top:12px;color:#c9d0db}
+.seg{border:0;padding:0;margin:22px 0 0;min-width:0}
+.seg legend{padding:0;margin-bottom:8px;font-size:.92rem;color:#97a1b2}
+.seg div{display:inline-flex;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#c9d0db;font:inherit;font-weight:620;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:var(--brass-lt);color:var(--ink)}
+.stage{display:grid;place-items:center;height:580px}
+.stage .yt{box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.stage .yt.v{width:auto;height:100%}
+.tour .fine{margin-top:40px;font-size:.85rem;color:#97a1b2;max-width:60em}
+
 /* industrial */
 .ind{background:var(--fog)}
 .ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -197,6 +224,13 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
   .demos{grid-template-columns:1fr}
   .demo.v{max-width:360px}
   .offer-box{grid-template-columns:1fr;gap:28px}
+  .tour-grid,.film{grid-template-columns:minmax(0,1fr)}
+  .film{gap:32px;margin-top:48px;padding-top:48px}
+  .rooms{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .room{grid-template-columns:1fr;gap:8px;align-content:start;font-size:.92rem}
+  .room img{width:100%}
+  .stage{height:auto}
+  .stage .yt.v{width:min(100%,340px);height:auto}
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:680px){
@@ -286,10 +320,54 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
     </div>
   </section>
 
+  <section class="tour" id="recorrido" aria-labelledby="h-tour">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-tour">Amuebla este departamento tú mismo</h2>
+        <p>Demo hecho con fotos de un departamento vacío de tres recámaras en La Rioja, Tijuana. Elige un cuarto y arrastra la línea.</p>
+      </div>
+      <div class="tour-grid">
+        <div>
+          <div class="ba" id="tour-ba" style="--pos:50%">
+            <img src="assets/rioja/sala_antes.webp" alt="Sala, vacío" width="1280" height="960" loading="lazy">
+            <img class="after" src="assets/rioja/sala_despues.webp" alt="Sala, con amueblado virtual" width="1280" height="960" loading="lazy">
+            <input type="range" min="0" max="100" step="any" value="50" aria-label="Comparar el cuarto vacío y amueblado">
+            <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+            <span class="tag l">Vacío</span><span class="tag r">Amueblado virtual</span>
+          </div>
+          <p class="room-txt" id="room-txt" aria-live="polite"><strong>Sala.</strong> Sofá, mesa de centro y cortinas de tela.</p>
+        </div>
+        <div class="rooms" role="group" aria-label="Elige un cuarto">
+          <button type="button" class="room" aria-pressed="true" data-room="sala" data-txt="Sofá, mesa de centro y cortinas de tela"><img src="assets/rioja/sala_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Sala</span></button>
+          <button type="button" class="room" aria-pressed="false" data-room="comedor" data-txt="Mesa para seis junto al ventanal"><img src="assets/rioja/comedor_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Comedor</span></button>
+          <button type="button" class="room" aria-pressed="false" data-room="cocina" data-txt="Bancos en la barra y detalles de uso diario"><img src="assets/rioja/cocina_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Cocina</span></button>
+          <button type="button" class="room" aria-pressed="false" data-room="principal" data-txt="Cama, sillón de lectura y luz cálida"><img src="assets/rioja/principal_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Recámara principal</span></button>
+          <button type="button" class="room" aria-pressed="false" data-room="recamara2" data-txt="Cama y un escritorio para trabajar"><img src="assets/rioja/recamara2_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Segunda recámara</span></button>
+          <button type="button" class="room" aria-pressed="false" data-room="recamara3" data-txt="Pensada para un hijo o una visita"><img src="assets/rioja/recamara3_mini.webp" alt="" width="240" height="180" loading="lazy"><span>Tercera recámara</span></button>
+        </div>
+      </div>
+      <div class="film">
+        <div>
+          <h3>Los mismos cuartos, ya en video</h3>
+          <p>Con voz, datos clave y mapa 3D de la zona, en menos de un minuto. Así se entrega en cada idioma y formato.</p>
+          <fieldset class="seg" data-seg="lang"><legend>Idioma</legend><div><button type="button" data-v="es" aria-pressed="true">Español</button><button type="button" data-v="en" aria-pressed="false">Inglés</button></div></fieldset>
+          <fieldset class="seg" data-seg="fmt"><legend>Formato</legend><div><button type="button" data-v="v" aria-pressed="true">Vertical</button><button type="button" data-v="h" aria-pressed="false">Horizontal</button></div></fieldset>
+        </div>
+        <div class="stage" id="stage" data-es-v="RIOJA_ES_V" data-es-h="RIOJA_ES_H" data-en-v="RIOJA_EN_V" data-en-h="RIOJA_EN_H">
+          <a class="yt v" href="https://youtube.com/shorts/RIOJA_ES_V" target="_blank" rel="noopener" data-id="RIOJA_ES_V" aria-label="Reproducir demo La Rioja">
+            <img src="assets/rioja/poster_v.webp" alt="" width="540" height="960" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <p class="fine">Los muebles son virtuales, hechos con IA, y no se incluyen. Las fotos están retocadas con IA y la voz del video también es de IA.</p>
+    </div>
+  </section>
+
   <section id="demos" aria-labelledby="h-demos">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-demos">Mira dos demos completos</h2>
+        <h2 id="h-demos">Otros dos demos completos</h2>
         <p>Demos de muestra del estilo de edición (uno vertical 9:16 y uno horizontal 16:9), no propiedades en oferta. Las imágenes del industrial son recreaciones con IA y los muebles del residencial son virtuales. Los videos para clientes siguen este estilo a partir de las fotos de la propiedad: amueblado virtual, ficha técnica, voz y, cuando aplica, la ubicación o la zona en un mapa 3D ilustrado. No incluyen tomas de dron.</p>
       </div>
       <div class="demos">
@@ -500,7 +578,7 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
     set(r.value);
   });
 
-  document.querySelectorAll(".yt").forEach(function(b){
+  var wireYt = function(b){
     b.addEventListener("click", function(e){
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
@@ -516,7 +594,74 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
       b.replaceWith(box);
       f.focus();
     }, {once:true});
-  });
+  };
+  document.querySelectorAll(".yt").forEach(wireYt);
+
+  /* recorrido La Rioja */
+  (function(){
+    var ba = document.getElementById("tour-ba");
+    if (!ba) return;
+    var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var r = ba.querySelector("input"), imgs = ba.querySelectorAll("img"), txt = document.getElementById("room-txt");
+    var rooms = document.querySelectorAll(".room"), raf = 0, turn = 0;
+    var put = function(v){ r.value = v; r.dispatchEvent(new Event("input")); };
+    var stop = function(){ cancelAnimationFrame(raf); };
+    var sweep = function(){
+      stop();
+      if (calm) { put(50); return; }
+      var t0 = 0;
+      raf = requestAnimationFrame(function step(t){
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+        put(100 - 72 * e);
+        if (p < 1) raf = requestAnimationFrame(step);
+      });
+    };
+    ba.addEventListener("pointerdown", stop);
+    r.addEventListener("keydown", stop);
+    var load = function(src){ var i = new Image(); i.src = src; return i.decode().catch(function(){}); };
+    rooms.forEach(function(b){
+      var base = "assets/rioja/" + b.dataset.room;
+      b.addEventListener("pointerenter", function(){ load(base + "_antes.webp"); load(base + "_despues.webp"); }, {once:true});
+      b.addEventListener("click", function(){
+        var mine = ++turn, name = b.textContent.trim();
+        rooms.forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+        Promise.all([load(base + "_antes.webp"), load(base + "_despues.webp")]).then(function(){
+          if (mine !== turn) return;
+          stop(); put(100);
+          imgs[0].src = base + "_antes.webp"; imgs[0].alt = name + ", vacío";
+          imgs[1].src = base + "_despues.webp"; imgs[1].alt = name + ", con amueblado virtual";
+          txt.innerHTML = "<strong></strong> "; txt.firstChild.textContent = name + "."; txt.append(b.dataset.txt + ".");
+          sweep();
+        });
+      });
+    });
+    if (!calm && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function(es){
+        if (es[0].isIntersecting) { io.disconnect(); if (!turn) sweep(); }
+      }, {threshold:.6});
+      io.observe(ba);
+    }
+
+    var stage = document.getElementById("stage"), pick = {lang:"es", fmt:"v"}, tpl = stage.innerHTML;
+    document.querySelectorAll(".seg").forEach(function(s){
+      s.addEventListener("click", function(e){
+        var b = e.target.closest("button");
+        if (!b || b.getAttribute("aria-pressed") === "true") return;
+        s.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+        pick[s.dataset.seg] = b.dataset.v;
+        var id = stage.getAttribute("data-" + pick.lang + "-" + pick.fmt), h = pick.fmt === "h";
+        stage.innerHTML = tpl;
+        var a = stage.querySelector(".yt"), i = a.querySelector("img");
+        a.className = "yt " + pick.fmt;
+        a.dataset.id = id;
+        a.href = h ? "https://youtu.be/" + id : "https://youtube.com/shorts/" + id;
+        a.setAttribute("aria-label", "Reproducir demo La Rioja en " + (pick.lang === "es" ? "español" : "inglés") + ", " + (h ? "horizontal" : "vertical"));
+        if (h) { i.src = "assets/rioja/poster_h.webp"; i.width = 1280; i.height = 720; }
+        wireYt(a);
+      });
+    });
+  })();
 
   var fab = document.querySelector(".fab");
   var hero = document.querySelector(".hero");
