@@ -250,6 +250,7 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
   .fab.show{opacity:1;pointer-events:auto;transform:none}
   .fab svg{width:28px;height:28px}
 }
+@media (max-width:379px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -323,17 +324,17 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
   <section class="tour" id="recorrido" aria-labelledby="h-tour">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-tour">Amuebla este departamento tú mismo</h2>
+        <h2 id="h-tour">Mira este departamento vacío y amueblado</h2>
         <p>Demo hecho con fotos de un departamento vacío de tres recámaras en La Rioja, Tijuana. Elige un cuarto y arrastra la línea.</p>
       </div>
       <div class="tour-grid">
         <div>
           <div class="ba" id="tour-ba" style="--pos:50%">
-            <img src="assets/rioja/sala_antes.webp" alt="Sala, vacío" width="1280" height="960" loading="lazy">
+            <img src="assets/rioja/sala_antes.webp" alt="Sala, sin muebles" width="1280" height="960" loading="lazy">
             <img class="after" src="assets/rioja/sala_despues.webp" alt="Sala, con amueblado virtual" width="1280" height="960" loading="lazy">
             <input type="range" min="0" max="100" step="any" value="50" aria-label="Comparar el cuarto vacío y amueblado">
             <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-            <span class="tag l">Vacío</span><span class="tag r">Amueblado virtual</span>
+            <span class="tag l">Vacío</span><span class="tag r">Amueblado · IA</span>
           </div>
           <p class="room-txt" id="room-txt" aria-live="polite"><strong>Sala.</strong> Sofá, mesa de centro y cortinas de tela.</p>
         </div>
@@ -349,12 +350,12 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
       <div class="film">
         <div>
           <h3>Los mismos cuartos, ya en video</h3>
-          <p>Con voz, datos clave y mapa 3D de la zona, en menos de un minuto. Así se entrega en cada idioma y formato.</p>
+          <p>Con voz, datos clave y mapa 3D ilustrado de la zona, en menos de un minuto. Elige idioma y formato para ver cada versión.</p>
           <fieldset class="seg" data-seg="lang"><legend>Idioma</legend><div><button type="button" data-v="es" aria-pressed="true">Español</button><button type="button" data-v="en" aria-pressed="false">Inglés</button></div></fieldset>
           <fieldset class="seg" data-seg="fmt"><legend>Formato</legend><div><button type="button" data-v="v" aria-pressed="true">Vertical</button><button type="button" data-v="h" aria-pressed="false">Horizontal</button></div></fieldset>
         </div>
         <div class="stage" id="stage" data-es-v="RIOJA_ES_V" data-es-h="RIOJA_ES_H" data-en-v="RIOJA_EN_V" data-en-h="RIOJA_EN_H">
-          <a class="yt v" href="https://youtube.com/shorts/RIOJA_ES_V" target="_blank" rel="noopener" data-id="RIOJA_ES_V" aria-label="Reproducir demo La Rioja">
+          <a class="yt v" href="https://youtube.com/shorts/RIOJA_ES_V" target="_blank" rel="noopener" data-id="RIOJA_ES_V" aria-label="Reproducir demo La Rioja en español, vertical">
             <img src="assets/rioja/poster_v.webp" alt="" width="540" height="960" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
           </a>
@@ -617,8 +618,10 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
         if (p < 1) raf = requestAnimationFrame(step);
       });
     };
-    ba.addEventListener("pointerdown", stop);
-    r.addEventListener("keydown", stop);
+    var io = null;
+    var take = function(){ stop(); if (io) io.disconnect(); };
+    ba.addEventListener("pointerdown", take);
+    r.addEventListener("keydown", take);
     var load = function(src){ var i = new Image(); i.src = src; return i.decode().catch(function(){}); };
     rooms.forEach(function(b){
       var base = "assets/rioja/" + b.dataset.room;
@@ -629,7 +632,7 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
         Promise.all([load(base + "_antes.webp"), load(base + "_despues.webp")]).then(function(){
           if (mine !== turn) return;
           stop(); put(100);
-          imgs[0].src = base + "_antes.webp"; imgs[0].alt = name + ", vacío";
+          imgs[0].src = base + "_antes.webp"; imgs[0].alt = name + ", sin muebles";
           imgs[1].src = base + "_despues.webp"; imgs[1].alt = name + ", con amueblado virtual";
           txt.innerHTML = "<strong></strong> "; txt.firstChild.textContent = name + "."; txt.append(b.dataset.txt + ".");
           sweep();
@@ -637,7 +640,8 @@ footer{background:var(--ink);color:#c9d0db;padding:56px 0 40px;font-size:.95rem;
       });
     });
     if (!calm && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function(es){
+      put(100);
+      io = new IntersectionObserver(function(es){
         if (es[0].isIntersecting) { io.disconnect(); if (!turn) sweep(); }
       }, {threshold:.6});
       io.observe(ba);
